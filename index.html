@@ -12,6 +12,7 @@
     <link rel="icon" href="assets/rudel.png" />
     <link rel="stylesheet" href="style.css" />
     <script defer src="demo.js"></script>
+    <script defer src="release.js"></script>
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -118,7 +119,8 @@
             </button>
             <a
               class="secondary"
-              href="https://github.com/SHaagmann/Rudel/releases/download/v1.1.0/Rudel-Setup-1.1.0.exe"
+              id="installer"
+              href="https://github.com/SHaagmann/Rudel/releases/latest"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
@@ -127,8 +129,10 @@
             </a>
           </div>
           <div class="fine downloads">
-            <a href="https://github.com/SHaagmann/Rudel/releases/tag/v1.1.0"
-              >RUDEL 1.1.0</a
+            <a
+              id="version"
+              href="https://github.com/SHaagmann/Rudel/releases/latest"
+              >RUDEL</a
             >
             <span>·</span> Windows x64 <span>·</span>
             <a
@@ -260,11 +264,11 @@
             Kann ich die Runde am Handy leiten?
           </summary>
           <p
-            data-en="Yes. In RUDEL 1.1, choose manual hosting on the PC and pair your phone with the private QR code. You can deal roles, enter actions and advance phases. The PC stays on."
+            data-en="Yes. Choose manual hosting on the PC and pair your phone with the private QR code. You can deal roles, enter actions and advance phases. The PC stays on."
           >
-            Ja. Wähle in RUDEL 1.1 am PC „Manuell“ und „Handy koppeln“. Scanne
-            den privaten QR-Code. Du kannst Rollen verteilen, Aktionen eintragen
-            und Phasen wechseln. Der PC bleibt eingeschaltet.
+            Ja. Wähle am PC „Manuell“ und „Handy koppeln“. Scanne den privaten
+            QR-Code. Du kannst Rollen verteilen, Aktionen eintragen und Phasen
+            wechseln. Der PC bleibt eingeschaltet.
           </p>
         </details>
         <details>
@@ -302,11 +306,16 @@
               >Das aktuelle GitHub-Release</a
             >
             <span
-              data-en="includes the Windows x64 installer, the game guide and the changelog. The installer is unsigned, so Windows may display a warning. You can play the browser demo without installing anything."
-              >enthält den Windows-Installer für x64, die Spielanleitung und das
-              Changelog. Der Installer ist nicht digital signiert. Windows kann
-              beim Start eine Warnung anzeigen. Die Browser-Demo kannst du ohne
-              Installation spielen.</span
+              data-en="lists the available downloads under Assets. You can play the browser demo without installing anything."
+              >zeigt die verfügbaren Downloads unter „Assets“. Die Browser-Demo
+              kannst du ohne Installation spielen.</span
+            >
+            <span
+              id="unsigned"
+              hidden
+              data-en="The Windows installer for this release is unsigned. Windows may display a warning."
+              >Der Windows-Installer dieser Version ist nicht digital signiert.
+              Windows kann beim Start eine Warnung anzeigen.</span
             >
           </p>
         </details>
