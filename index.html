@@ -6,7 +6,7 @@
     <title>RUDEL · Werwolf für euren Spieleabend</title>
     <meta
       name="description"
-      content="Probier RUDEL im Browser aus. Entdecke zwölf Rollen, spiele eine Nacht als Seher oder übernimm die Spielleitung."
+      content="Spiele eine komplette Runde Werwolf gegen acht Bots im Browser. Entdecke zwölf Rollen, erlebe die Nacht und überzeuge das Dorf."
     />
     <meta name="theme-color" content="#06131c" />
     <link
@@ -18,8 +18,12 @@
     />
     <link rel="preload" href="assets/village.webp" as="image" />
     <link rel="icon" href="assets/rudel.png" />
-    <link rel="stylesheet" href="style.css?v=moon" />
-    <script defer src="demo.js?v=moon"></script>
+    <link rel="stylesheet" href="style.css?v=pack" />
+    <link rel="stylesheet" href="match.css?v=pack" />
+    <script defer src="engine.js"></script>
+    <script defer src="match.js?v=pack"></script>
+    <script defer src="board.js?v=pack"></script>
+    <script defer src="demo.js?v=pack"></script>
     <script defer src="release.js"></script>
   </head>
   <body>
@@ -122,6 +126,7 @@
       </header>
     </div>
     <div class="top">
+      <div class="treeline" aria-hidden="true"></div>
       <div class="mist" aria-hidden="true"></div>
       <div class="embers" aria-hidden="true"></div>
       <main class="wrap hero">
@@ -156,7 +161,7 @@
           <div class="ctas">
             <button class="primary" id="start">
               <svg><use href="#play" /></svg
-              ><span data-en="Play demo">Demo spielen</span>
+              ><span data-en="Play vs bots">Demo spielen</span>
             </button>
             <a
               class="secondary"
@@ -203,7 +208,7 @@
           </button>
           <button aria-pressed="false">
             <svg><use href="#moon" /></svg
-            ><span data-en="Play">Mitspielen</span>
+            ><span data-en="Solo game">Bot-Runde</span>
           </button>
           <button aria-pressed="false">
             <svg><use href="#mic" /></svg
@@ -218,6 +223,7 @@
           </div>
           <aside id="sceneGuide" hidden></aside>
         </div>
+        <div id="board" hidden></div>
         <noscript
           >Bitte aktiviere JavaScript für die interaktive Demo.</noscript
         >
@@ -281,12 +287,12 @@
             Was kann ich in der Demo ausprobieren?
           </summary>
           <p
-            data-en="Explore all twelve roles, investigate someone as the seer or try the host controls. The short scenarios run in your browser with fictional players. A multiplayer game needs the Windows app."
+            data-en="Play a full game against eight bots. Pick one of twelve roles or draw a random card. You can also try the host controls in a short scene. To play with friends in the same room, use the Windows app."
           >
-            Sieh dir alle zwölf Rollen an, untersuche als Seher eine Person oder
-            teste die Spielleitung. Die kurzen Szenen laufen mit fiktiven
-            Personen im Browser. Für eine gemeinsame Partie braucht ihr die
-            Windows-App.
+            Spiel eine ganze Partie gegen acht Bots. Wähle eine von zwölf Rollen
+            oder ziehe eine zufällige Karte. Die Spielleitung kannst du in einer
+            eigenen kurzen Szene ausprobieren. Für eine gemeinsame Partie mit
+            Freunden im selben Raum braucht ihr die Windows-App.
           </p>
         </details>
         <details>

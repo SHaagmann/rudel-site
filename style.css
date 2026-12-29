@@ -1027,14 +1027,35 @@ footer .brand svg {
   width: 30px;
 }
 @media (min-width: 1900px) {
+  /* The feather belongs to the illustration, not to the wide viewport.
+     Use the forest at the far left of the scene to fill the outer flanks. */
+  .treeline {
+    position: absolute;
+    inset: 0;
+    z-index: -4;
+    display: flex;
+    overflow: hidden;
+  }
+  .treeline:before,
+  .treeline:after {
+    content: "";
+    flex: 1;
+    background:
+      linear-gradient(90deg, #010c1788, transparent 65%),
+      url(assets/village.webp) left 14% / max(2450px, 160vw) auto no-repeat;
+  }
+  .treeline:after {
+    transform: scaleX(-1);
+  }
   .top:before {
-    background-size: 1900px auto;
-    background-position: 85% top;
+    width: 1900px;
+    margin: auto;
+    background-size: 100% auto;
     mask-image: linear-gradient(
       90deg,
-      transparent 3%,
-      black 37%,
-      black 93%,
+      transparent,
+      black 19%,
+      black 91%,
       transparent
     );
   }

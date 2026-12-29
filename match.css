@@ -1,0 +1,434 @@
+#board {
+  max-width: 1080px;
+  margin: 36px auto 0;
+  scroll-margin-top: 12px;
+  font-size: 16px;
+  text-align: left;
+}
+#board .table {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(290px, 1fr);
+  border: 1px solid var(--brass);
+  background: linear-gradient(115deg, #13323e, #071823 60%);
+  box-shadow: 0 16px 55px #01091280;
+}
+#board .table:before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+#board .setup {
+  grid-template-columns: 41% 59%;
+}
+#board .invitation,
+#board .round {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 38px clamp(22px, 3vw, 48px);
+  gap: 17px;
+  background:
+    linear-gradient(#04151f96, #04151fe3 78%),
+    url(assets/village.webp) 84% center/cover;
+}
+#board .round {
+  background:
+    linear-gradient(#06141dd9, #06141df2),
+    url(assets/village.webp) 82% center/cover;
+}
+#board .seal {
+  width: 125px;
+  height: 125px;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  border-radius: 50%;
+  border: 1px solid var(--brass);
+  padding: 5px;
+  box-shadow:
+    0 0 0 4px #071921,
+    0 0 0 5px var(--line),
+    0 0 40px #dca35d29;
+  background: #081d2b;
+  display: grid;
+  place-items: center;
+  margin: 5px 0 13px;
+}
+#board .seal svg {
+  width: 63%;
+  height: 65%;
+  color: var(--gold);
+  stroke: none;
+}
+#board .seal .art {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+#board .kicker {
+  color: var(--gold);
+  font:
+    800 12px/1.5 Figtree,
+    sans-serif;
+  letter-spacing: 2.1px;
+  text-transform: uppercase;
+}
+#board h3 {
+  margin: 0;
+  font-size: clamp(28px, 3.2vw, 43px);
+  outline: none;
+  overflow-wrap: anywhere;
+}
+#board p {
+  max-width: 48ch;
+  font-size: 17px;
+  text-wrap: pretty;
+}
+#board .invitation p {
+  min-height: 6.2em;
+}
+#board .picker,
+#board aside {
+  padding: 32px clamp(24px, 3vw, 42px);
+  border-left: 1px solid var(--line);
+  background: linear-gradient(#11334070, transparent);
+}
+#board .pickerHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+#board .picker {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#board .journal {
+  padding: 0;
+}
+#board .pickerHead strong {
+  font: 700 22px var(--head);
+}
+#board .pickerHead button,
+#board .minor,
+#board select {
+  padding: 9px 16px;
+  min-height: 43px;
+  border: 1px solid var(--line);
+  font:
+    700 15px Figtree,
+    sans-serif;
+  color: var(--paper);
+  background: #091e2a;
+}
+#board .roleGrid,
+#board .targets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+#board .roleGrid button,
+#board .targets button {
+  position: relative;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 86px;
+  padding: 10px 3px;
+  font-size: 14px;
+  color: var(--muted);
+  background: #06152087;
+  border: 1px solid #cca87430;
+}
+#board .roleGrid .art,
+#board .animal {
+  width: 54px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line);
+}
+#board .targets .animal {
+  width: 45px;
+}
+#board button[aria-pressed]:hover,
+#board .minor:hover {
+  border-color: var(--brass);
+  color: var(--paper);
+}
+#board button[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, #d09e412e, #eaae5012);
+  color: var(--gold);
+}
+#board .targets [aria-pressed="true"]:after,
+#board .roleGrid [aria-pressed="true"]:after {
+  content: "◆";
+  font-size: 11px;
+  position: absolute;
+  top: 3px;
+  right: 6px;
+}
+#board .primary {
+  min-height: 50px;
+  min-width: 170px;
+}
+#board .primary:disabled {
+  filter: grayscale(0.45);
+  opacity: 0.5;
+  cursor: default;
+}
+#board .quit {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 14px;
+  min-height: 38px;
+}
+#board .quit:hover {
+  color: var(--gold);
+}
+#board aside {
+  padding: 27px;
+}
+#board .seats {
+  margin: 12px 0 4px;
+}
+#board .seat,
+#board .voices > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  text-align: left;
+}
+#board .seat {
+  border-bottom: 1px solid #ffdc9917;
+  font-weight: 700;
+  font-size: 15px;
+}
+#board .seat .animal,
+#board .voices .animal {
+  width: 33px;
+}
+#board .seat small {
+  margin-left: auto;
+  color: var(--gold);
+}
+#board .fallen span {
+  color: #a7b3b8;
+  text-decoration: line-through;
+}
+#board .fallen .animal {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+#board .voices,
+#board .intel {
+  width: 100%;
+  padding: 12px 16px;
+  background: #071721a6;
+  border-block: 1px solid var(--line);
+}
+#board .voices b {
+  color: var(--gold);
+  margin-right: 6px;
+}
+#board .voices span {
+  color: #ebf0ec;
+}
+#board .intel,
+#board b {
+  color: var(--gold);
+}
+#board .methods,
+#board .decision,
+#board .say {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+}
+#board .journal {
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 8px;
+}
+#board .journal summary {
+  cursor: pointer;
+  padding: 13px 0;
+  font: 700 16px var(--head);
+  color: var(--gold);
+}
+#board ol {
+  list-style: none;
+  padding: 0 0 12px;
+  margin: 0;
+}
+#board li {
+  padding: 6px 0;
+}
+#board li b {
+  margin-right: 10px;
+}
+#board .watching {
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (max-width: 1050px) {
+  #board .roleGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #board .targets {
+    gap: 6px;
+  }
+  #board .round {
+    padding: 23px;
+  }
+}
+@media (max-width: 820px) {
+  #board {
+    max-width: 610px;
+    margin-top: 24px;
+  }
+  #board .table {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #board .picker,
+  #board aside {
+    padding: 20px;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  #board .invitation,
+  #board .round {
+    padding: 26px 20px;
+    gap: 13px;
+  }
+  #board .invitation p {
+    min-height: 0;
+  }
+  #board .invitation .seal {
+    display: none;
+  }
+  #board .seats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  #board .seat {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+  }
+  #board .seat small {
+    margin: 0;
+    text-align: center;
+  }
+  #board .pickerHead {
+    margin-bottom: 10px;
+  }
+  #board .roleGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  #board .roleGrid button {
+    min-height: 70px;
+    font-size: 13px;
+    padding: 7px 1px;
+    line-height: 1.2;
+  }
+  #board .roleGrid .art {
+    width: 41px;
+  }
+}
+@media (max-width: 540px) {
+  #board p,
+  #board .voices {
+    font-size: 15px;
+  }
+  #board .pickerHead strong {
+    font-size: 17px;
+  }
+  #board .pickerHead button,
+  #board .minor,
+  #board select {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  #board .roleGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #board .roleGrid button {
+    font-size: clamp(10px, 3vw, 13px);
+  }
+  #board .say {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    width: 100%;
+    gap: 5px;
+  }
+  #board .say .minor {
+    padding: 6px 3px;
+    font-size: clamp(12px, 3.55vw, 14px);
+  }
+  #board .say select {
+    min-width: 0;
+  }
+  #board .say [data-cmd="defend"] {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  #board .say [data-cmd="vision"] {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  #board .voices {
+    padding: 6px 8px;
+  }
+  #board .targets button {
+    min-height: 73px;
+    padding: 5px 0;
+  }
+  #board .targets .animal {
+    width: 36px;
+  }
+  #board .targets [aria-pressed="true"]:after {
+    right: 1px;
+    top: 0;
+  }
+  #board .decision .primary {
+    min-width: 145px;
+    padding: 8px 14px;
+  }
+  #board .seat {
+    font-size: 13px;
+  }
+  #board .kicker {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+  #board .seal {
+    width: 90px;
+    height: 90px;
+  }
+  #board h3 {
+    font-size: clamp(21px, 6.6vw, 32px);
+  }
+}
+@media (max-width: 375px) {
+  #board .invitation,
+  #board .round,
+  #board .picker,
+  #board aside {
+    padding-inline: 13px;
+  }
+  #board .say select {
+    width: 100%;
+  }
+}

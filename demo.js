@@ -197,16 +197,13 @@ $("#roleList").onclick = (e) => {
 };
 const people = ["Mila", "Finn", "Lina", "Tom"];
 let wolf = 0,
-  checked = null,
-  vote = null,
-  day = false,
   phase = 0,
   revealed = false,
   victim = null;
 function reset() {
   wolf = Math.floor(Math.random() * 3);
-  checked = vote = victim = null;
-  day = revealed = false;
+  victim = null;
+  revealed = false;
   phase = 0;
 }
 function action(key, text) {
@@ -253,62 +250,6 @@ function panel(tag, title, body, controls) {
     controls +
     "</div>" +
     restart
-  );
-}
-function play() {
-  const night = t("Nacht 1 · Seher", "Night 1 · Seer");
-  if (checked === null)
-    return panel(
-      night,
-      t("Wen prüfst du?", "Who do you check?"),
-      t(
-        "Du bist der Seher. Unter diesen vier Personen versteckt sich ein Werwolf.",
-        "You’re the seer. One of these four people is a werewolf.",
-      ),
-      choices([0, 1, 2, 3]),
-    );
-  if (!day)
-    return panel(
-      night,
-      people[checked] +
-        (checked === wolf
-          ? t(" ist ein Wolf!", " is a wolf!")
-          : t(" gehört zum Dorf.", " is a villager.")),
-      t(
-        "Nur du kennst das Ergebnis. Überlege, was du dem Dorf erzählen willst.",
-        "Only you know the result. Decide what to tell the village.",
-      ),
-      action("day", t("Dorf wecken", "Wake the village")),
-    );
-  if (vote === null)
-    return panel(
-      t("Tag 1 · Abstimmung", "Day 1 · Vote"),
-      t("Wem misstraust du?", "Who’s lying?"),
-      t("Tom ist ausgeschieden. ", "Tom was eliminated. ") +
-        people[wolf] +
-        t(
-          " behauptet, selbst der Seher zu sein. Die anderen folgen deiner Stimme.",
-          " claims to be the seer. The others will follow your vote.",
-        ),
-      choices([0, 1, 2]),
-    );
-  return panel(
-    t("Auflösung", "Verdict"),
-    vote === wolf
-      ? t("Das Dorf gewinnt!", "The village wins!")
-      : t("Der Wolf entkommt.", "The wolf escapes."),
-    people[wolf] +
-      t(" war der Werwolf. ", " was the werewolf. ") +
-      (vote === wolf
-        ? t(
-            "Dein Verdacht hat das Dorf gerettet.",
-            "Your suspicions saved the village.",
-          )
-        : t(
-            "Das Dorf hat die falsche Person gewählt. In einer echten Runde würde nun die nächste Nacht beginnen.",
-            "The village chose the wrong person. In a full game, another night would begin.",
-          )),
-    action("reset", t("Erneut spielen", "Play again")),
   );
 }
 function host() {
@@ -368,19 +309,13 @@ function host() {
   );
 }
 function sceneGuide() {
-  const hostMode = mode === 2;
-  const title = hostMode ? t("Die Spielleitung", "The host") : name(2);
-  const guide = hostMode
-    ? t(
-        "Du kennst die Rollen und führst das Dorf durch die Nacht. Halte die Karten vor den anderen geheim und lies erst bei Tagesanbruch das Ergebnis vor.",
-        "You know each role and lead the village through the night. Keep the cards hidden and read out the result only at dawn.",
-      )
-    : t(
-        "Eine Person darfst du in dieser Nacht prüfen. Nur du erfährst, ob sie zum Rudel gehört. Am Morgen musst du das Dorf überzeugen.",
-        "You can investigate one person tonight. Only you will know whether they belong to the pack. Come morning, you’ll need to convince the village.",
-      );
+  const title = t("Die Spielleitung", "The host");
+  const guide = t(
+    "Du kennst die Rollen und führst das Dorf durch die Nacht. Halte die Karten vor den anderen geheim und lies erst bei Tagesanbruch das Ergebnis vor.",
+    "You know each role and lead the village through the night. Keep the cards hidden and read out the result only at dawn.",
+  );
   return (
-    art(hostMode ? 9 : 2) +
+    art(9) +
     '<div class="overline">' +
     t("Deine Rolle", "Your role") +
     "</div><h2>" +
@@ -394,7 +329,10 @@ function render() {
   all(".tabs button").forEach((b, i) =>
     b.setAttribute("aria-pressed", i === mode),
   );
-  stage.innerHTML = [cards, play, host][mode]();
+  $(".spread").hidden = mode === 1;
+  $("#board").hidden = mode !== 1;
+  if (mode === 1) return solo.draw();
+  stage.innerHTML = mode === 2 ? host() : cards();
   $(".explorer").hidden = mode !== 0;
   $("#sceneGuide").hidden = mode === 0;
   if (mode) $("#sceneGuide").innerHTML = sceneGuide();
@@ -410,7 +348,6 @@ all('a[href="#rollen"]').forEach((a) =>
   a.addEventListener("click", () => switchMode(0)),
 );
 $("#start").onclick = () => {
-  reset();
   switchMode(1);
   $("#demo").scrollIntoView({ block: "start" });
   $(".tabs button:nth-child(2)").focus({ preventScroll: true });
@@ -456,13 +393,9 @@ stage.onclick = (e) => {
     else moveCard(Number(move));
   }
   if (person !== undefined) {
-    if (mode === 2) {
-      victim = +person;
-      phase = 2;
-    } else if (day) vote = +person;
-    else checked = +person;
+    victim = +person;
+    phase = 2;
   }
-  if (action === "day") day = true;
   if (action === "reset") reset();
   if (action === "reveal") revealed = !revealed;
   if (action === "next") phase++;
@@ -525,3 +458,8 @@ all(".langs button").forEach(
 );
 reset();
 render();
+function openSolo() {
+  if (location.hash === "#botrunde") $("#start").click();
+}
+window.addEventListener("hashchange", openSolo);
+openSolo();
