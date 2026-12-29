@@ -3,7 +3,6 @@ const $ = (s) => document.querySelector(s),
 let english = false,
   mode = 0,
   index = 0,
-  detail = 1,
   flipped = false;
 const t = (de, en) => (english ? en : de);
 const roles = [
@@ -155,6 +154,7 @@ function cards() {
   );
 }
 function showRoles() {
+  const detail = order[index];
   $("#roleList").innerHTML = roles
     .map(
       (_, i) =>
@@ -162,28 +162,38 @@ function showRoles() {
         i +
         '" aria-pressed="' +
         (detail === i) +
+        '" title="' +
+        name(i) +
+        '" aria-label="' +
+        name(i) +
         '">' +
         art(i) +
+        '<span class="roleName">' +
         name(i) +
+        "</span>" +
         "</button>",
     )
     .join("");
   $("#roleDetail").innerHTML =
-    art(detail) +
     '<div><div class="overline">' +
+    t("Fraktion · ", "Faction · ") +
     faction(detail) +
-    "</div><h3>" +
+    "</div><h2>" +
     name(detail) +
-    "</h3><p>" +
+    "</h2><p>" +
     description(detail) +
     "</p></div>";
 }
 $("#roleList").onclick = (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  detail = Number(b.dataset.role);
-  showRoles();
+  index = order.indexOf(Number(b.dataset.role));
+  flipped = false;
+  render();
   $("#roleList button[aria-pressed=true]").focus({ preventScroll: true });
+  if ($("#roleDetail").getBoundingClientRect().top < 0) {
+    $("#roleDetail").scrollIntoView({ block: "start" });
+  }
 };
 const people = ["Mila", "Finn", "Lina", "Tom"];
 let wolf = 0,
@@ -357,11 +367,38 @@ function host() {
     action("reset", t("Neu austeilen", "Deal again")),
   );
 }
+function sceneGuide() {
+  const hostMode = mode === 2;
+  const title = hostMode ? t("Die Spielleitung", "The host") : name(2);
+  const guide = hostMode
+    ? t(
+        "Du kennst die Rollen und führst das Dorf durch die Nacht. Halte die Karten vor den anderen geheim und lies erst bei Tagesanbruch das Ergebnis vor.",
+        "You know each role and lead the village through the night. Keep the cards hidden and read out the result only at dawn.",
+      )
+    : t(
+        "Eine Person darfst du in dieser Nacht prüfen. Nur du erfährst, ob sie zum Rudel gehört. Am Morgen musst du das Dorf überzeugen.",
+        "You can investigate one person tonight. Only you will know whether they belong to the pack. Come morning, you’ll need to convince the village.",
+      );
+  return (
+    art(hostMode ? 9 : 2) +
+    '<div class="overline">' +
+    t("Deine Rolle", "Your role") +
+    "</div><h2>" +
+    title +
+    "</h2><p>" +
+    guide +
+    "</p>"
+  );
+}
 function render() {
   all(".tabs button").forEach((b, i) =>
     b.setAttribute("aria-pressed", i === mode),
   );
   stage.innerHTML = [cards, play, host][mode]();
+  $(".explorer").hidden = mode !== 0;
+  $("#sceneGuide").hidden = mode === 0;
+  if (mode) $("#sceneGuide").innerHTML = sceneGuide();
+  else showRoles();
 }
 function switchMode(i) {
   if (mode !== i) reset();
@@ -369,22 +406,54 @@ function switchMode(i) {
   render();
 }
 all(".tabs button").forEach((b, i) => (b.onclick = () => switchMode(i)));
+all('a[href="#rollen"]').forEach((a) =>
+  a.addEventListener("click", () => switchMode(0)),
+);
 $("#start").onclick = () => {
   reset();
   switchMode(1);
-  $("#demo").scrollIntoView({ block: "center" });
+  $("#demo").scrollIntoView({ block: "start" });
   $(".tabs button:nth-child(2)").focus({ preventScroll: true });
 };
+function moveCard(delta) {
+  flipped = false;
+  index = (index + delta + order.length) % order.length;
+}
+let touch;
+stage.addEventListener(
+  "touchstart",
+  (e) => {
+    touch =
+      e.target.closest(".fan") && e.touches.length === 1 ? e.touches[0] : null;
+  },
+  { passive: true },
+);
+stage.addEventListener("touchend", (e) => {
+  if (!touch || mode) return;
+  const end = e.changedTouches[0],
+    dx = end.clientX - touch.clientX,
+    dy = end.clientY - touch.clientY;
+  touch = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+    if (e.cancelable) e.preventDefault();
+    moveCard(dx > 0 ? -1 : 1);
+    render();
+  }
+});
+stage.addEventListener("keydown", (e) => {
+  if (mode || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  e.preventDefault();
+  moveCard(e.key === "ArrowLeft" ? -1 : 1);
+  render();
+  $(".card.c1").focus({ preventScroll: true });
+});
 stage.onclick = (e) => {
   const b = e.target.closest("button");
   if (!b) return;
   const { move, action, person } = b.dataset;
   if (move !== undefined) {
     if (move === "0") flipped = !flipped;
-    else {
-      flipped = false;
-      index = (index + Number(move) + 12) % 12;
-    }
+    else moveCard(Number(move));
   }
   if (person !== undefined) {
     if (mode === 2) {
@@ -445,15 +514,14 @@ all(".langs button").forEach(
         "RUDEL · Werwolf für euren Spieleabend",
         "RUDEL · Werewolf for game night",
       );
+      $(".down").setAttribute("aria-label", t("Rollenkarten", "Role cards"));
       all("[data-en]").forEach((el) => (el.textContent = el.dataset[b.lang]));
       all(".langs button").forEach((btn) =>
         btn.setAttribute("aria-pressed", btn === b),
       );
       render();
-      showRoles();
       soundLabel();
     }),
 );
 reset();
 render();
-showRoles();

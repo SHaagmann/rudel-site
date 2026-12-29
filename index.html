@@ -8,14 +8,43 @@
       name="description"
       content="Probier RUDEL im Browser aus. Entdecke zwölf Rollen, spiele eine Nacht als Seher oder übernimm die Spielleitung."
     />
-    <meta name="theme-color" content="#080e15" />
+    <meta name="theme-color" content="#06131c" />
+    <link
+      rel="preload"
+      href="assets/cinzel.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="assets/village.webp" as="image" />
     <link rel="icon" href="assets/rudel.png" />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="demo.js"></script>
+    <link rel="stylesheet" href="style.css?v=moon" />
+    <script defer src="demo.js?v=moon"></script>
     <script defer src="release.js"></script>
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="phases" viewBox="0 0 360 28">
+        <g stroke="currentColor" stroke-width="1">
+          <path
+            d="M1 14h122m114 0h122M89 14l22-3 17 3-17 3Zm182 0-22-3-17 3 17 3Z"
+          />
+          <path
+            d="m134 14 3-3 3 3-3 3Zm86 0 3-3 3 3-3 3ZM180 2l12 12-12 12-12-12Z"
+          />
+        </g>
+        <g fill="currentColor" stroke="none">
+          <path
+            d="M159 6a9 9 0 1 0 0 16 11 11 0 0 1 0-16Zm42 0a9 9 0 1 1 0 16 11 11 0 0 0 0-16ZM72 14l-25-1-47 1 47 1Zm216 0 25-1 47 1-47 1Z"
+          />
+          <circle cx="180" cy="14" r="6" />
+        </g>
+      </symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <path
+          d="M2 17h20M6 21h12m-12-4a6 6 0 1 1 12 0M12 3v4M3 8l2.5 2.5M21 8l-2.5 2.5"
+        />
+      </symbol>
       <symbol id="wolf" viewBox="0 0 42 44">
         <path
           fill-rule="evenodd"
@@ -68,15 +97,15 @@
         <path d="M2 8q10-8 20 0M5 12q7-6 14 0M8 16q4-4 8 0M12 20h.1" />
       </symbol>
     </svg>
-    <div class="top">
+    <div class="mast">
       <header class="wrap">
         <a href="#" class="brand"
           ><svg><use href="#wolf" /></svg>RUDEL</a
         >
         <nav>
-          <a href="#rollen" data-en="Roles">Rollen</a
-          ><a href="#ablauf" data-en="How to play">Spielablauf</a
-          ><a href="#faq">FAQ</a>
+          <a href="#rollen" data-en="Roles">Rollen</a>
+          <a href="#ablauf" data-en="How to play">Spielablauf</a>
+          <a href="#faq" data-en="Questions">Fragen</a>
         </nav>
         <div class="tools">
           <div class="langs">
@@ -91,27 +120,39 @@
           >
         </div>
       </header>
+    </div>
+    <div class="top">
+      <div class="mist" aria-hidden="true"></div>
+      <div class="embers" aria-hidden="true"></div>
       <main class="wrap hero">
         <div class="pitch">
           <div class="overline">
-            <i></i
-            ><span data-en="Werewolf · Local party game"
-              >Werwolf · Lokales Partyspiel</span
+            <span data-en="Werewolf for game night">Werwolf für zu Hause</span>
+          </div>
+          <h1>RUDEL</h1>
+          <svg class="phases" aria-hidden="true"><use href="#phases" /></svg>
+          <p>
+            <span data-en="One village. A pack in hiding."
+              >Ein Dorf. Ein verborgenes Rudel.</span
+            ><br />
+            <span data-en="Who do you trust when night falls?"
+              >Wem vertraust du, wenn die Nacht anbricht?</span
+            >
+          </p>
+          <div class="facts">
+            <span
+              ><svg><use href="#users" /></svg
+              ><b data-en="5–20 players">5–20 Personen</b></span
+            >
+            <span
+              ><svg><use href="#clock" /></svg
+              ><b data-en="20–60 min">20–60 Min.</b></span
+            >
+            <span
+              ><svg><use href="#wifi" /></svg
+              ><b data-en="Local Wi-Fi">Lokales WLAN</b></span
             >
           </div>
-          <h1>
-            <span data-en="One village.">Ein Dorf.</span><br /><em
-              data-en="Who do you trust?"
-              >Wem traust du?</em
-            >
-          </h1>
-          <p
-            data-en="By night, the pack hunts. By day, you decide who stays. Play Werewolf together in the same room, with phones or around the table."
-          >
-            Nachts jagt das Rudel. Tagsüber entscheidet ihr, wer bleiben darf.
-            Spielt Werwolf gemeinsam im selben Raum, mit Handys oder direkt am
-            Tisch.
-          </p>
           <div class="ctas">
             <button class="primary" id="start">
               <svg><use href="#play" /></svg
@@ -141,62 +182,45 @@
               >Alle Releases ↗</a
             >
           </div>
-          <button class="listen" id="listen">
-            <svg><use href="#sound" /></svg
-            ><span data-en="Preview narration (German)"
-              >Spielleitung anhören</span
-            ><span class="wave" aria-hidden="true">▂▅▇▃▆▄▂</span>
-          </button>
-          <audio id="sample" preload="none" src="assets/voice-dusk.mp3"></audio>
         </div>
-        <div class="preview" id="demo">
-          <div class="tabs">
-            <button aria-pressed="true">
-              <svg><use href="#cards" /></svg
-              ><span data-en="Roles">Rollen</span>
-            </button>
-            <button aria-pressed="false">
-              <svg><use href="#moon" /></svg
-              ><span data-en="Play">Mitspielen</span>
-            </button>
-            <button aria-pressed="false">
-              <svg><use href="#mic" /></svg
-              ><span data-en="Host">Spielleitung</span>
-            </button>
-          </div>
-          <div id="stage" aria-live="polite"></div>
-          <noscript
-            >Bitte aktiviere JavaScript für die interaktive Demo.</noscript
-          >
-        </div>
+        <button class="listen" id="listen">
+          <svg><use href="#sound" /></svg
+          ><span data-en="Preview narration (German)">Spielleitung anhören</span
+          ><span class="wave" aria-hidden="true">▂▅▇▃▆▄▂</span>
+        </button>
+        <audio id="sample" preload="none" src="assets/voice-dusk.mp3"></audio>
       </main>
+      <a href="#rollen" class="down" aria-label="Rollenkarten"
+        ><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" /></svg
+      ></a>
     </div>
-    <div class="facts">
-      <div class="wrap">
-        <span
-          ><svg><use href="#users" /></svg
-          ><b data-en="5–20 players">5–20 Personen</b></span
+    <section class="deck" id="rollen">
+      <div id="demo" class="wrap">
+        <div class="tabs">
+          <button aria-pressed="true">
+            <svg><use href="#cards" /></svg
+            ><span data-en="12 roles">12 Rollen</span>
+          </button>
+          <button aria-pressed="false">
+            <svg><use href="#moon" /></svg
+            ><span data-en="Play">Mitspielen</span>
+          </button>
+          <button aria-pressed="false">
+            <svg><use href="#mic" /></svg
+            ><span data-en="Host">Spielleitung</span>
+          </button>
+        </div>
+        <div class="spread">
+          <div class="preview"><div id="stage" aria-live="polite"></div></div>
+          <div class="explorer">
+            <article id="roleDetail" aria-live="polite"></article>
+            <div id="roleList"></div>
+          </div>
+          <aside id="sceneGuide" hidden></aside>
+        </div>
+        <noscript
+          >Bitte aktiviere JavaScript für die interaktive Demo.</noscript
         >
-        <span
-          ><svg><use href="#clock" /></svg
-          ><b data-en="20–60 min">20–60 Min.</b></span
-        >
-        <span
-          ><svg><use href="#cards" /></svg
-          ><b data-en="12 roles">12 Rollen</b></span
-        >
-        <span
-          ><svg><use href="#wifi" /></svg
-          ><b data-en="Local Wi-Fi">Lokales WLAN</b></span
-        >
-      </div>
-    </div>
-    <section id="rollen" class="wrap block">
-      <div class="overline" data-en="The roles">Die Rollen</div>
-      <h2 data-en="Who are you tonight?">Wer bist du heute Nacht?</h2>
-      <div class="explorer">
-        <div id="roleList"></div>
-        <article id="roleDetail" aria-live="polite"></article>
       </div>
     </section>
     <section id="ablauf" class="shade">
@@ -207,7 +231,9 @@
         </h2>
         <div class="steps">
           <article>
-            <b>01</b>
+            <b
+              ><svg><use href="#cards" /></svg>I</b
+            >
             <h3 data-en="Gather the village">Dorf versammeln</h3>
             <p
               data-en="Start RUDEL on a Windows PC. Scan the lobby QR code on the same Wi-Fi or have the host add names at the table. Only you see your card."
@@ -217,7 +243,9 @@
             </p>
           </article>
           <article>
-            <b>02</b>
+            <b
+              ><svg><use href="#moon" /></svg>II</b
+            >
             <h3 data-en="Survive the night">Die Nacht überstehen</h3>
             <p
               data-en="Close your eyes. The seer checks a suspect, the pack picks a victim, and the witch decides whether to intervene."
@@ -227,7 +255,9 @@
             </p>
           </article>
           <article>
-            <b>03</b>
+            <b
+              ><svg><use href="#sun" /></svg>III</b
+            >
             <h3 data-en="Cast your vote">Gemeinsam abstimmen</h3>
             <p
               data-en="At dawn, discuss what happened and cast your votes. The village wins by finding all wolves. The pack wins once it equals or outnumbers everyone else."
