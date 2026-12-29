@@ -258,9 +258,17 @@ p {
   background: #ffffff05;
   border: 1px solid #ffffff36;
 }
-.down {
-  transform: rotate(90deg);
-  width: 17px;
+.downloads a {
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #57f1c888;
+}
+.fine.downloads span {
+  margin: 0 4px;
+}
+.faq .downloads a {
+  color: var(--mint);
 }
 .fine,
 .hint {
@@ -633,6 +641,7 @@ details p {
   margin: 15px 0;
 }
 footer {
+  flex-wrap: wrap;
   padding: 26px 0;
   border-top: 1px solid var(--line);
   gap: 24px;
@@ -930,13 +939,27 @@ footer .brand {
     height: 25px;
   }
 }
-@media (max-width: 370px) {
+@media (max-width: 440px) {
+  .ctas > * {
+    font-size: 14px;
+    gap: 6px;
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 375px) {
   .tabs svg {
     display: none;
   }
   .ctas > * {
     padding: 0 10px;
     font-size: 14px;
+  }
+  .ctas svg {
+    display: none;
+  }
+  .fine.downloads span {
+    margin: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

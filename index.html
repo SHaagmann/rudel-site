@@ -84,7 +84,7 @@
           </div>
           <a
             class="git"
-            href="https://github.com/SHaagmann/rudel-site"
+            href="https://github.com/SHaagmann/Rudel"
             aria-label="GitHub"
             ><svg><use href="#github" /></svg><span>GitHub</span></a
           >
@@ -116,13 +116,26 @@
               <svg><use href="#play" /></svg
               ><span data-en="Play demo">Demo spielen</span>
             </button>
-            <a class="secondary" href="#ablauf"
-              ><span data-en="How to play">So geht’s</span
-              ><svg class="down"><use href="#arrow" /></svg
-            ></a>
+            <a
+              class="secondary"
+              href="https://github.com/SHaagmann/Rudel/releases/download/v1.1.0/Rudel-Setup-1.1.0.exe"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+              </svg>
+              <span data-en="Windows download">Für Windows laden</span>
+            </a>
           </div>
-          <div class="fine" data-en="Browser demo · No install · No account">
-            Browser-Demo · Ohne Installation · Ohne Konto
+          <div class="fine downloads">
+            <a href="https://github.com/SHaagmann/Rudel/releases/tag/v1.1.0"
+              >RUDEL 1.1.0</a
+            >
+            <span>·</span> Windows x64 <span>·</span>
+            <a
+              href="https://github.com/SHaagmann/Rudel/releases"
+              data-en="All releases ↗"
+              >Alle Releases ↗</a
+            >
           </div>
           <button class="listen" id="listen">
             <svg><use href="#sound" /></svg
@@ -282,12 +295,19 @@
           <summary data-en="Where is the Windows download?">
             Wo finde ich den Windows-Download?
           </summary>
-          <p
-            data-en="The playable preview is public. The Windows installer is currently only available to people with access to the private game repository."
-          >
-            Die Vorschau ist öffentlich spielbar. Der Windows-Installer ist
-            derzeit nur für Personen mit Zugriff auf das private
-            Spiel-Repository verfügbar.
+          <p class="downloads">
+            <a
+              href="https://github.com/SHaagmann/Rudel/releases/latest"
+              data-en="The latest GitHub release"
+              >Das aktuelle GitHub-Release</a
+            >
+            <span
+              data-en="includes the Windows x64 installer, the game guide and the changelog. The installer is unsigned, so Windows may display a warning. You can play the browser demo without installing anything."
+              >enthält den Windows-Installer für x64, die Spielanleitung und das
+              Changelog. Der Installer ist nicht digital signiert. Windows kann
+              beim Start eine Warnung anzeigen. Die Browser-Demo kannst du ohne
+              Installation spielen.</span
+            >
           </p>
         </details>
       </div>
@@ -296,7 +316,10 @@
       <a class="brand" href="#"
         ><svg><use href="#wolf" /></svg>RUDEL</a
       ><a href="#demo" data-en="Back to demo ↑">Zur Demo ↑</a
-      ><a href="https://github.com/SHaagmann/rudel-site">GitHub ↗</a>
+      ><a href="https://github.com/SHaagmann/Rudel/releases">Releases ↗</a
+      ><a href="https://github.com/SHaagmann/rudel-site" data-en="Site code ↗"
+        >Website-Code ↗</a
+      >
     </footer>
   </body>
 </html>
